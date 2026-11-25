@@ -1,55 +1,62 @@
-.page-landing{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+.dropBox {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 10px;
+  cursor: pointer;
 }
 
-.dropBox{
-    display: flex;
-    flex-direction: column;
-    margin: 1rem 0;
+.dropBox > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 200px;
+  padding: 36px 24px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
+.dropBox > div:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.dropBox p { margin: 2px 0; font-size: 0.95rem; }
+.dropBox strong { color: var(--text); }
 
-.dropBox div{
-    border-radius: 5rem;
-    background: var(--color-background);
-    padding: 15rem 5rem;
+#pasteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #0a1020;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
 }
+#pasteButton:hover:not(:disabled) { filter: brightness(1.08); }
+#pasteButton:active:not(:disabled) { transform: translateY(1px); }
+#pasteButton:disabled { opacity: 0.45; cursor: not-allowed; }
+#pasteButton img { filter: brightness(0) opacity(0.8); }
 
-button{
-    border-style: double;
-    background: var(--color-button);
-    margin-top: 0.5rem;
-    border-radius: 5rem;
-    padding: 0.3rem 1rem;
-    transition-duration: 0.5s;
+/* área do link/ID gerado após "Paste it" */
+.page-landing > div:last-child p {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  word-break: break-all;
+  box-shadow: var(--shadow);
 }
-
-button:hover{
-    transition-duration: 0.5s;
-    opacity: 80%;
-}
-
-a{
-    text-decoration: none;
-    color: var(--color-text-base);
-    transition-duration: 0.4s;
-}
-
-a:hover{
-    opacity: 70%;
-    transition-duration: 0.4s;
-}
-
-#pasteButton{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 2rem;
-}
-
-#pasteButton img{
-    margin-right: 0.5rem;
-}
+.page-landing > div:last-child strong { color: var(--accent-2); margin-right: 4px; }
+.page-landing > div:last-child a { margin-left: 6px; }

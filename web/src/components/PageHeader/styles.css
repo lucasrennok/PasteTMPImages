@@ -1,41 +1,84 @@
-.page-header{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100vw;
-    background: var(--color-secondary);
+.page-header {
+  width: 100%;
+  text-align: center;
+  padding: 48px 0 24px;
 }
 
-.headerText, .inputBox{
-    display: flex;
-    flex-direction: column;
-    margin: 1rem;
+.headerText {
+  text-decoration: none;
+  color: var(--text);
+  display: inline-block;
 }
 
-.titleText{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.titleText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+h1.titleText {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h3.titleText {
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
 }
 
-.titleText img{
-    margin-right: 1rem;
+.inputBox {
+  margin: 28px auto 0;
+  max-width: 480px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.inputBox label {
+  width: 100%;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.inputBox input {
+  flex: 1;
+  min-width: 180px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.inputBox input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(107, 140, 255, 0.2);
 }
 
-#searchButton{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+#searchButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  border: 1px solid var(--line);
 }
-
-@media(min-width: 700px){
-    .titleText{
-        justify-content: flex-start;
-    }
-
-    .page-header{
-        flex-direction: row;
-    }
-}
+#searchButton:hover { border-color: var(--accent); color: var(--accent); }
+#searchButton img { filter: brightness(0) invert(1); opacity: 0.85; }

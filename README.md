@@ -1,56 +1,53 @@
-# <img src="/web/src/assets/images/logo.png" width="50" height="50"> Paste TMP Files
-> :cyclone: *Copy-Paste anything, then get it from anywhere*
+# <img src="web/src/assets/images/logo.png" width="46" height="46"> Paste TMP Files
 
-![executing](/readme_imgs/executing.gif)
+> :cyclone: *Copy-paste anything, then get it from anywhere*
 
-## :floppy_disk: Requirements
-Some dependencies to download.
+Cole ou arraste arquivos, receba um **ID + link** e baixe esses arquivos de
+qualquer lugar informando o ID. Útil para passar um arquivo rápido de um
+dispositivo para outro.
 
-<img src="https://miro.medium.com/max/2800/1*y5YLuOKO5XM7MOzve6XsDQ.png" width="300" height="150">
-<img src="https://www.trytape.com/wp-content/uploads/2019/10/yarn_image.png" width="200" height="100">
+![interface](readme_imgs/interface.png)
 
-:arrow_forward: I used: 
-- **NPM** and,
-- **YARN**.
+Stack: **React** (front-end) + **Node/Express** com **Knex** e **SQLite**
+(back-end).
 
-### :arrow_down_small: Downloads:
+## :rocket: Como rodar
 
-**:mega: Web:**
-> - yarn add react-router-dom react
-> - yarn add @types/node node 
-> - yarn add typescript react-dropzone @types/react-dropzone
-> - yarn add axios @types/axios file-saver @types/file-saver
+Precisa de **Node.js**. Abra dois terminais.
 
-**:mega: Server:**
-> - yarn add express
-> - yarn add @types/express
-> - yarn add typescript
-> - yarn add ts-node
-> - yarn add ts-node-dev
+**1. Servidor** (pasta `server/`):
 
-### :boom: Starting it
+```sh
+cd server
+npm install
+npm run knex:migrate   # cria o banco
+npm start              # sobe a API em http://localhost:3333
+```
 
-**:star: WEB:**
+**2. Front-end** (pasta `web/`):
 
-Go to the 'web' folder and put:
-> yarn start
+```sh
+cd web
+npm install
+npm start              # abre http://localhost:3000
+```
 
-**:star: SERVER:**
+> O projeto foi feito com Yarn na época; os comandos acima usam npm, mas
+> `yarn` também funciona.
 
-To create the database, go to the 'server' folder and put:
-> yarn knex:migrate
+## :abcd: Como funciona
 
-Go to the 'server' folder and put:
-> yarn start
+1. Suba o **servidor** e depois o **front-end**, em terminais separados.
+2. Abra `http://localhost:3000`.
+3. Arraste arquivos para a área de drop (até **5 MB** no total) e clique em
+   **Paste it**. Você recebe um **ID** de 10 caracteres e um link.
+4. Em qualquer dispositivo, informe esse ID no campo **Files Id** (ou acesse
+   `/paste/<id>`) para listar e **baixar** os arquivos.
 
-## :abcd: How it works
+## :v: Quer ajudar?
 
-First start the **server** and after that start the **web** in different terminals/command prompts, after that acess 'localhost:3000' in your browser.
+- Faça um fork
+- Dê uma star no projeto
+- Compartilhe com outras pessoas
 
-## :v: Want to help?
-
-- Make a fork
-- Give a star to this project
-- Share this repository with other people
-
-**Thank you, enjoy it, :wink:**
+**Obrigado, aproveite** :wink:
