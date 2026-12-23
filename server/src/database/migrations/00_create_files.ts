@@ -1,4 +1,4 @@
-import Knex from 'knex';
+import type { Knex } from 'knex';
 
 //Create a 'files' table
 export async function up(knex: Knex){

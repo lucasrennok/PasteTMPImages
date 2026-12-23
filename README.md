@@ -8,12 +8,12 @@ dispositivo para outro.
 
 ![interface](readme_imgs/interface.png)
 
-Stack: **React** (front-end) + **Node/Express** com **Knex** e **SQLite**
-(back-end).
+Stack: **React 18 + Vite** (front-end) + **Node/Express** com **Knex** e
+**SQLite** (back-end).
 
 ## :rocket: Como rodar
 
-Precisa de **Node.js**. Abra dois terminais.
+Precisa de **Node.js 22** ou mais novo. Abra dois terminais.
 
 **1. Servidor** (pasta `server/`):
 
@@ -29,11 +29,11 @@ npm start              # sobe a API em http://localhost:3333
 ```sh
 cd web
 npm install
-npm start              # abre http://localhost:3000
+npm start              # sobe o Vite em http://localhost:3000
 ```
 
-> O projeto foi feito com Yarn na época; os comandos acima usam npm, mas
-> `yarn` também funciona.
+> Para gerar a versão de produção do front-end: `npm run build` (sai em
+> `web/dist/`).
 
 ## :abcd: Como funciona
 
