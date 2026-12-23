@@ -8,6 +8,13 @@ export default class IdController{
     async index(request: Request, response: Response){
         const {id} = request.query;
 
+        //Rejeita IDs ausentes ou invalidos antes de consultar o banco
+        if(typeof id !== 'string' || id.length !== 10){
+            return response.status(400).json({
+                error: "ID is wrong."
+            })
+        }
+
         console.log('GET:',id)
         const selectedFiles = await db('files')
             .select('files.filename', 'files.type', 'files.file')
@@ -32,7 +39,7 @@ export default class IdController{
         } = request.body;
     
         //If the ID is wrong, return status 400
-        if(id.length!==10){
+        if(typeof id !== 'string' || id.length!==10){
             console.log('Id is wrong.')
             return response.status(400).json({
                 error: "ID is wrong."
